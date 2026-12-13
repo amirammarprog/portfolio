@@ -1,8 +1,8 @@
-# Mohamed Amir Ammar, portfolio
+﻿# Mohamed Amir Ammar, portfolio
 
 Personal site in English (`/`) and French (`/fr/`), with dark and light themes.
 
-Stack: React 19, TypeScript, Vite, Tailwind CSS 4, i18next. No backend.
+Stack: React API on Preact (aliased in `vite.config.ts`), TypeScript, Vite, Tailwind CSS 4, i18next. No backend.
 
 ```bash
 npm install
