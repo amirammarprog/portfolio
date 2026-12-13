@@ -6,6 +6,22 @@ import { About, Contact, Education, Experience, Footer, Skills } from './compone
 import { applyLanguage, langFromPath } from './i18n'
 
 export default function App() {
+  // Selected entrances (section titles, screenshots, charts, flows) play once, when they first scroll into view
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue
+          e.target.setAttribute('data-in', '')
+          io.unobserve(e.target)
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    )
+    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
   useEffect(() => {
     const onPop = () => applyLanguage(langFromPath(location.pathname), false)
     addEventListener('popstate', onPop)

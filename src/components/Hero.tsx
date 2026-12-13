@@ -1,5 +1,5 @@
 import { Download, RotateCcw } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useMessages } from '../i18n'
 import { site } from '../site'
 import { btn, Container, ExtLink, GitHubIcon, LinkedInIcon } from './ui'
@@ -27,27 +27,46 @@ function AgentTrace() {
       setShown(i)
       if (i < steps.length) timer.current = window.setTimeout(tick, 520)
     }
-    timer.current = window.setTimeout(tick, 400)
+    timer.current = window.setTimeout(tick, run === 0 ? 1000 : 250)
     return () => window.clearTimeout(timer.current)
   }, [agent, run, steps.length])
+
+  const tabRefs = useRef<Partial<Record<Agent, HTMLButtonElement | null>>>({})
+  const [ind, setInd] = useState({ x: 0, w: 0 })
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = tabRefs.current[agent]
+      if (el) setInd({ x: el.offsetLeft, w: el.offsetWidth })
+    }
+    measure()
+    void document.fonts?.ready.then(measure)
+  }, [agent, m])
 
   const tabs: Agent[] = ['support', 'quote']
 
   return (
     <figure className="rounded-2xl border border-line-strong bg-surface">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3 sm:px-5">
-        <div role="tablist" aria-label={m.trace.title} className="flex gap-1 rounded-[10px] bg-raised p-1">
+        <div role="tablist" aria-label={m.trace.title} className="relative flex gap-1 rounded-[9px] bg-raised p-1">
+          <span
+            aria-hidden="true"
+            className="absolute bottom-1 left-0 top-1 rounded-md bg-surface shadow-[0_1px_0_var(--line-strong)] transition-[transform,width] duration-300 ease-out"
+            style={{ transform: `translateX(${ind.x}px)`, width: ind.w }}
+          />
           {tabs.map((t) => (
             <button
               key={t}
               role="tab"
               type="button"
               id={`tab-${t}`}
+              ref={(el) => {
+                tabRefs.current[t] = el
+              }}
               aria-selected={agent === t}
               aria-controls="trace-panel"
               onClick={() => setAgent(t)}
-              className={`h-9 rounded-md px-3 text-[13px] transition-colors duration-150 ${
-                agent === t ? 'bg-surface text-fg shadow-[0_1px_0_var(--line-strong)]' : 'text-fg-2 hover:text-fg'
+              className={`relative h-8 rounded-md px-3 text-[13px] transition-colors duration-200 ${
+                agent === t ? 'text-fg' : 'text-fg-2 hover:text-fg'
               }`}
             >
               {m.trace.tabs[t]}
@@ -57,22 +76,22 @@ function AgentTrace() {
         <button
           type="button"
           onClick={() => setRun((r) => r + 1)}
-          className="inline-flex h-9 items-center gap-2 rounded-md px-2 text-[13px] text-fg-2 transition-colors duration-150 hover:bg-raised hover:text-fg"
+          className="group inline-flex h-8 items-center gap-2 rounded-md px-2 text-[13px] text-fg-2 transition-colors duration-150 hover:bg-raised hover:text-fg"
         >
-          <RotateCcw size={14} strokeWidth={1.5} aria-hidden="true" />
+          <RotateCcw size={14} strokeWidth={1.5} aria-hidden="true" className="transition-transform duration-300 ease-out group-hover:-rotate-90" />
           {m.trace.replay}
         </button>
       </div>
 
       <div id="trace-panel" role="tabpanel" aria-labelledby={`tab-${agent}`}>
-      <ol className="relative px-4 py-5 sm:px-5">
+      <ol className="relative px-4 py-4 sm:px-5">
         {steps.map((s, i) => {
           const last = i === steps.length - 1
           const visible = i < shown
           return (
             <li
               key={`${agent}-${run}-${i}`}
-              className={`relative grid grid-cols-[88px_1fr] gap-x-4 pb-4 last:pb-0 sm:grid-cols-[104px_1fr] ${
+              className={`relative grid grid-cols-[88px_1fr] gap-x-4 pb-3 last:pb-0 sm:grid-cols-[104px_1fr] ${
                 visible ? 'step-in' : 'invisible'
               }`}
             >
@@ -84,10 +103,10 @@ function AgentTrace() {
                 {s.node}
               </span>
               <span className="min-w-0">
-                <span className={`block break-words text-[15px] leading-6 ${last ? 'text-fg' : 'text-fg'} ${i === 0 ? 'font-mono text-[14px]' : ''}`}>
+                <span className={`block break-words text-[14px] leading-[22px] text-fg ${i === 0 ? 'font-mono text-[13px]' : ''}`}>
                   {s.text}
                 </span>
-                {'note' in s && s.note ? <span className="block text-[13px] leading-5 text-muted">{s.note}</span> : null}
+                {'note' in s && s.note ? <span className="block text-[12px] leading-[18px] text-muted">{s.note}</span> : null}
               </span>
             </li>
           )
@@ -102,13 +121,17 @@ function AgentTrace() {
 export default function Hero() {
   const { m, lang } = useMessages()
   return (
-    <section id="home" aria-labelledby="home-title" className="pb-20 pt-28 md:pb-28 md:pt-36">
+    <section id="home" aria-labelledby="home-title" className="pb-16 pt-24 md:pb-20 md:pt-28">
       <Container>
-        <h1 id="home-title" className="rise">
-          <span className="display block text-[clamp(60px,13.4vw,196px)] text-fg">Mohamed Amir</span>{' '}
+        <h1 id="home-title">
+          <span className="display hero-line mask text-[clamp(52px,10.4vw,152px)] text-fg">
+            <span>Mohamed Amir</span>
+          </span>{' '}
           <span className="flex flex-wrap items-end gap-x-8 gap-y-3">
-            <span className="display block text-[clamp(60px,13.4vw,196px)] text-fg">Ammar</span>
-            <span className="mb-[0.6em] block font-mono text-[13px] leading-5 text-fg-2 md:text-[14px]">
+            <span className="display hero-line mask text-[clamp(52px,10.4vw,152px)] text-fg [--d:90ms]">
+              <span>Ammar</span>
+            </span>
+            <span className="rise mb-[0.5em] block font-mono text-[12px] leading-5 text-fg-2 [--d:320ms] md:text-[13px]">
               <span className="sr-only">, </span>
               <span className="block text-fg">{m.hero.role}</span>
               <span className="sr-only">, </span>
@@ -117,11 +140,11 @@ export default function Hero() {
           </span>
         </h1>
 
-        <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-12 lg:gap-10">
-          <div className="rise lg:col-span-5" style={{ animationDelay: '80ms' }}>
-            <p className="text-[clamp(24px,2.6vw,32px)] leading-[1.2] font-[450] text-fg">{m.hero.headline}</p>
-            <p className="mt-6 max-w-[36rem] text-[17px] leading-7 text-fg-2">{m.hero.intro}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-10 grid gap-10 md:mt-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <p className="rise text-[clamp(21px,2.1vw,26px)] leading-[1.22] font-[450] text-fg [--d:380ms]">{m.hero.headline}</p>
+            <p className="rise mt-4 max-w-[36rem] text-[16px] leading-[1.65] text-fg-2 [--d:440ms]">{m.hero.intro}</p>
+            <div className="rise mt-6 flex flex-wrap gap-3 [--d:500ms]">
               <a href="#contact" className={`${btn.base} ${btn.primary}`}>
                 {m.hero.contact}
               </a>
@@ -130,22 +153,22 @@ export default function Hero() {
                 {m.hero.cv}
               </a>
             </div>
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+            <ul className="rise mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[14px] [--d:560ms]">
               <li>
-                <ExtLink href={site.github} className="inline-flex min-h-11 items-center gap-2 text-fg-2 hover:text-fg">
+                <ExtLink href={site.github} className="inline-flex min-h-10 items-center gap-2 text-fg-2 transition-colors duration-150 hover:text-fg">
                   <GitHubIcon />
                   <span className="link-line">GitHub</span>
                 </ExtLink>
               </li>
               <li>
-                <ExtLink href={site.linkedin} className="inline-flex min-h-11 items-center gap-2 text-fg-2 hover:text-fg">
+                <ExtLink href={site.linkedin} className="inline-flex min-h-10 items-center gap-2 text-fg-2 transition-colors duration-150 hover:text-fg">
                   <LinkedInIcon />
                   <span className="link-line">LinkedIn</span>
                 </ExtLink>
               </li>
             </ul>
           </div>
-          <div className="rise lg:col-span-7" style={{ animationDelay: '160ms' }}>
+          <div className="rise lg:col-span-7 [--d:520ms]">
             <AgentTrace />
           </div>
         </div>

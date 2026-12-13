@@ -34,10 +34,10 @@ export function Container({ children, className = '' }: { children: ReactNode; c
 
 export function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line py-20 md:py-32">
+    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line py-16 md:py-24">
       <Container>
-        <h2 id={`${id}-title`} className="display mb-12 text-[clamp(56px,11vw,160px)] text-fg md:mb-20">
-          {title}
+        <h2 id={`${id}-title`} data-reveal="title" className="display mask mb-8 text-[clamp(44px,7.2vw,108px)] text-fg md:mb-12">
+          <span>{title}</span>
         </h2>
         {children}
       </Container>
@@ -46,14 +46,14 @@ export function Section({ id, title, children }: { id: string; title: string; ch
 }
 
 export const btn = {
-  base: 'inline-flex h-12 items-center justify-center gap-2 rounded-[10px] px-5 text-[15px] font-medium transition-[background-color,color,border-color,transform] duration-150 ease-out active:scale-[0.98] select-none',
+  base: 'inline-flex h-10 items-center justify-center gap-2 rounded-[9px] px-4 text-[14px] font-medium transition-[background-color,color,border-color,transform] duration-150 ease-out active:scale-[0.98] select-none',
   primary: 'bg-fg text-bg hover:bg-accent hover:text-on-accent',
   secondary: 'border border-line-strong bg-surface text-fg hover:border-fg hover:bg-raised',
 }
 
 export function Stack({ label, value }: { label: string; value: string }) {
   return (
-    <p className="font-mono text-[13px] leading-5 text-muted">
+    <p className="font-mono text-[12px] leading-5 text-muted">
       <span className="sr-only">{label}: </span>
       {value}
     </p>

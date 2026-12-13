@@ -57,7 +57,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  scroll-padding-top: 64px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -69,15 +69,22 @@ body {
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
+/* Fallback theme fade for browsers without view transitions */
 body.theme-anim,
 body.theme-anim * {
   transition:
     background-color 220ms var(--ease-out),
     border-color 220ms var(--ease-out),
     color 220ms var(--ease-out) !important;
+}
+
+/* Theme and language changes cross-fade the page through the View Transitions API */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: var(--ease-out);
 }
 
 ::selection {
@@ -112,42 +119,123 @@ body.theme-anim * {
   background-size: 100% 1px;
 }
 
-/* One entrance on load, for the hero only */
+/* Project screenshots lift slightly on hover, the phone a little more than the desktop view */
+.shot-main,
+.shot-phone {
+  transition: transform 500ms var(--ease-out);
+}
+.shot-group:hover .shot-main {
+  transform: translateY(-4px);
+}
+.shot-group:hover .shot-phone {
+  transform: translateY(-8px);
+}
+
+/* A line of display type that slides up out of its own clip box */
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.05em 0.02em;
+}
+.mask > span {
+  display: block;
+}
+
 @keyframes rise {
   from {
     opacity: 0;
     transform: translateY(10px);
   }
 }
-.rise {
-  animation: rise 520ms var(--ease-out) both;
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
 }
-
-/* Trace steps appear one by one */
 @keyframes step-in {
   from {
     opacity: 0;
     transform: translateY(6px);
   }
 }
+
 .step-in {
-  animation: step-in 360ms var(--ease-out) both;
+  animation: step-in 320ms var(--ease-out) both;
 }
 
-/* The About statement darkens word by word as it scrolls through the viewport.
-   Browsers without scroll timelines show it fully inked. */
-@supports (animation-timeline: view()) {
-  .ink-word {
-    animation: ink linear both;
-    animation-timeline: view();
-    animation-range: entry 60% cover 45%;
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: the name slides up line by line, then the rest follows in reading order */
+  .hero-line > span {
+    animation: line-up 820ms var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
   }
-  @keyframes ink {
-    from {
-      color: var(--muted);
+  .rise {
+    animation: rise 560ms var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* Selected entrances, triggered once by the observer in App (data-in) */
+  [data-reveal='title'] > span {
+    transform: translateY(105%);
+    transition: transform 760ms var(--ease-out);
+  }
+  [data-reveal='title'][data-in] > span {
+    transform: none;
+  }
+
+  [data-reveal='shot'] {
+    clip-path: inset(8% 4% 8% 4% round 12px);
+    opacity: 0.4;
+    transition:
+      clip-path 900ms var(--ease-out),
+      opacity 600ms var(--ease-out),
+      transform 500ms var(--ease-out);
+  }
+  [data-reveal='shot'][data-in] {
+    clip-path: inset(0 0 0 0 round 12px);
+    opacity: 1;
+  }
+
+  [data-reveal='bars'] .bar {
+    transform: scaleX(0);
+    transition: transform 900ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 120ms + 150ms);
+  }
+  [data-reveal='bars'][data-in] .bar {
+    transform: none;
+  }
+
+  [data-reveal='seq'] > * {
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 360ms var(--ease-out),
+      transform 360ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+  [data-reveal='seq'][data-in] > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The About statement inks in from top to bottom as it scrolls through the viewport.
+   One gradient on the paragraph, so the browser runs a single animation. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ink {
+      background: linear-gradient(to bottom, var(--fg) 46%, var(--muted) 54%) 0 100% / 100% 220% no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: ink linear both;
+      animation-timeline: view();
+      animation-range: entry 50% cover 50%;
     }
-    to {
-      color: var(--fg);
+    @keyframes ink {
+      to {
+        background-position: 0 0;
+      }
     }
   }
 }

@@ -40,7 +40,14 @@ export function applyLanguage(lang: Lang, push = true) {
   document.documentElement.lang = lang
   document.title = m.meta.title
   document.querySelector('meta[name="description"]')?.setAttribute('content', m.meta.description)
-  void i18n.changeLanguage(lang)
+  // Cross-fade the old and new text. The callback waits one task so Preact has re-rendered.
+  const swap = async () => {
+    await i18n.changeLanguage(lang)
+    await new Promise((r) => setTimeout(r, 0))
+  }
+  const motionOk = !matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (push && motionOk && 'startViewTransition' in document) document.startViewTransition(swap)
+  else void swap()
 }
 
 export default i18n
