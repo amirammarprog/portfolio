@@ -144,7 +144,7 @@ body.theme-anim * {
   }
   @keyframes ink {
     from {
-      color: var(--line-strong);
+      color: var(--muted);
     }
     to {
       color: var(--fg);

@@ -64,7 +64,8 @@ function AgentTrace() {
         </button>
       </div>
 
-      <ol id="trace-panel" role="tabpanel" aria-labelledby={`tab-${agent}`} className="relative px-4 py-5 sm:px-5">
+      <div id="trace-panel" role="tabpanel" aria-labelledby={`tab-${agent}`}>
+      <ol className="relative px-4 py-5 sm:px-5">
         {steps.map((s, i) => {
           const last = i === steps.length - 1
           const visible = i < shown
@@ -92,6 +93,7 @@ function AgentTrace() {
           )
         })}
       </ol>
+      </div>
       <figcaption className="border-t border-line px-4 py-3 text-[12px] leading-4 text-muted sm:px-5">{m.trace.caption}</figcaption>
     </figure>
   )
