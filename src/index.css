@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme {
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Steel graphite at night, machined aluminium by day. The accent is the orange of a cutting spark. */
+:root,
+[data-theme='dark'] {
+  --bg: #111211;
+  --surface: #171918;
+  --raised: #202321;
+  --line: rgb(236 237 232 / 0.09);
+  --line-strong: rgb(236 237 232 / 0.18);
+  --fg: #ecede8;
+  --fg-2: #a9aba4;
+  --muted: #8a8c85;
+  --accent: #ff7139;
+  --accent-ink: #ff8a5b;
+  --on-accent: #160a04;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #e7eae8;
+  --surface: #f3f5f4;
+  --raised: #dde1de;
+  --line: rgb(20 23 21 / 0.1);
+  --line-strong: rgb(20 23 21 / 0.22);
+  --fg: #141715;
+  --fg-2: #464b47;
+  --muted: #5c615d;
+  --accent: #c2410c;
+  --accent-ink: #a8370a;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-variation-settings: 'wdth' 100;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.theme-anim,
+body.theme-anim * {
+  transition:
+    background-color 220ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    color 220ms var(--ease-out) !important;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Condensed display cut of Archivo, used for the name and section titles only */
+.display {
+  font-variation-settings: 'wdth' 62;
+  font-weight: 560;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.link-line {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  transition: background-size 220ms var(--ease-out), color 160ms var(--ease-out);
+}
+.link-line:hover {
+  background-size: 100% 1px;
+}
+
+/* One entrance on load, for the hero only */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.rise {
+  animation: rise 520ms var(--ease-out) both;
+}
+
+/* Trace steps appear one by one */
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.step-in {
+  animation: step-in 360ms var(--ease-out) both;
+}
+
+/* The About statement darkens word by word as it scrolls through the viewport.
+   Browsers without scroll timelines show it fully inked. */
+@supports (animation-timeline: view()) {
+  .ink-word {
+    animation: ink linear both;
+    animation-timeline: view();
+    animation-range: entry 60% cover 45%;
+  }
+  @keyframes ink {
+    from {
+      color: var(--line-strong);
+    }
+    to {
+      color: var(--fg);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+}
