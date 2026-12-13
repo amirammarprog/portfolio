@@ -46,7 +46,7 @@ export function applyLanguage(lang: Lang, push = true) {
     await new Promise((r) => setTimeout(r, 0))
   }
   const motionOk = !matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (push && motionOk && 'startViewTransition' in document) document.startViewTransition(swap)
+  if (push && motionOk && 'startViewTransition' in document) document.startViewTransition(swap).ready.catch(() => {})
   else void swap()
 }
 

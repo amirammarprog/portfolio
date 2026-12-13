@@ -9,7 +9,7 @@ function ProjectHead({ name, kind, period, repo }: { name: string; kind: string;
     <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
       <h3 className="display max-w-[16ch] text-[clamp(34px,4.8vw,68px)] text-fg">{name}</h3>
       <div className="flex flex-col items-start gap-2 pb-2 sm:items-end">
-        <p className="font-mono text-[12px] leading-5 text-muted">
+        <p className="font-mono text-[12px] leading-5 text-accent-ink">
           {kind}
           {period ? <span className="tnum">{`, ${period}`}</span> : null}
         </p>
@@ -32,7 +32,7 @@ function ProjectHead({ name, kind, period, repo }: { name: string; kind: string;
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h4 className="font-mono text-[12px] leading-4 text-muted">{title}</h4>
+      <h4 className="font-mono text-[12px] leading-4 text-accent-ink">{title}</h4>
       <div className="mt-3">{children}</div>
     </div>
   )
@@ -56,7 +56,7 @@ function SupportAgent() {
   const p = m.projects.support
   const L = m.projects.labels
   return (
-    <article aria-labelledby="p-support" className="grid gap-8">
+    <article aria-labelledby="p-support" data-tone="violet" className="grid gap-8">
       <div id="p-support">
         <ProjectHead name={p.name} kind={p.kind} period={p.period} repo={site.repos.support} />
       </div>
@@ -169,7 +169,7 @@ function QuoteCopilot() {
   const p = m.projects.quote
   const L = m.projects.labels
   return (
-    <article aria-labelledby="p-quote" className="grid gap-8">
+    <article aria-labelledby="p-quote" data-tone="teal" className="grid gap-8">
       <div id="p-quote">
         <ProjectHead name={p.name} kind={p.kind} period={p.period} repo={site.repos.quote} />
       </div>
@@ -181,7 +181,7 @@ function QuoteCopilot() {
       </div>
 
       <figure className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
-        <figcaption className="font-mono text-[12px] leading-4 text-muted">{p.flowLabel}</figcaption>
+        <figcaption className="font-mono text-[12px] leading-4 text-accent-ink">{p.flowLabel}</figcaption>
         <ol data-reveal="seq" className="mt-5 flex flex-wrap items-center gap-y-3">
           {quoteNodes.map((n, i) => (
             <li key={n} className="flex items-center" style={{ '--i': i } as CSSProperties}>
@@ -224,13 +224,13 @@ function Crm() {
   const p = m.projects.crm
   const L = m.projects.labels
   return (
-    <article aria-labelledby="p-crm" className="grid gap-8">
+    <article aria-labelledby="p-crm" data-tone="blue" className="grid gap-8">
       <div id="p-crm">
         <ProjectHead name={p.name} kind={p.kind} period={p.period} />
       </div>
       <p className="max-w-[58ch] text-[clamp(17px,1.6vw,20px)] leading-[1.5] text-fg">{p.lead}</p>
       <figure>
-        <figcaption className="font-mono text-[12px] leading-4 text-muted">{p.flowLabel}</figcaption>
+        <figcaption className="font-mono text-[12px] leading-4 text-accent-ink">{p.flowLabel}</figcaption>
         <ol data-reveal="seq" className="mt-4 grid grid-cols-2 border-l border-t border-line sm:grid-cols-3 lg:grid-cols-6">
           {p.flow.map((s, i) => (
             <li
@@ -269,7 +269,7 @@ function LiquiStock() {
     { k: p.requestsAfter, v: 12, accent: true },
   ]
   return (
-    <article aria-labelledby="p-liqui" className="grid gap-8">
+    <article aria-labelledby="p-liqui" data-tone="amber" className="grid gap-8">
       <div id="p-liqui">
         <ProjectHead name={p.name} kind={p.kind} period={p.period} />
       </div>

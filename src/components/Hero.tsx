@@ -88,7 +88,6 @@ function AgentTrace() {
       <div id="trace-panel" role="tabpanel" aria-labelledby={`tab-${agent}`}>
       <ol className="relative px-4 py-4 sm:px-5">
         {steps.map((s, i) => {
-          const last = i === steps.length - 1
           const visible = i < shown
           return (
             <li
@@ -100,7 +99,7 @@ function AgentTrace() {
               <span className="flex items-start gap-2 pt-[3px] font-mono text-[12px] leading-5 text-muted">
                 <span
                   aria-hidden="true"
-                  className={`mt-[6px] size-[7px] shrink-0 rounded-[2px] ${last ? 'bg-accent' : 'bg-line-strong'}`}
+                  className={`mt-[6px] size-[7px] shrink-0 rounded-[2px] ${['bg-violet', 'bg-teal', 'bg-blue', 'bg-amber', 'bg-rose'][i % 5]}`}
                 />
                 {s.node}
               </span>

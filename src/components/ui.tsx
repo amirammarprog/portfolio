@@ -32,9 +32,26 @@ export function Container({ children, className = '' }: { children: ReactNode; c
   return <div className={`mx-auto w-full max-w-[1240px] px-5 sm:px-8 ${className}`}>{children}</div>
 }
 
-export function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+export function Section({
+  id,
+  title,
+  children,
+  tone,
+  wash = false,
+}: {
+  id: string
+  title: string
+  children: ReactNode
+  tone?: 'violet' | 'teal' | 'blue' | 'amber' | 'rose'
+  wash?: boolean
+}) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line py-16 md:py-24">
+    <section
+      id={id}
+      data-tone={tone}
+      aria-labelledby={`${id}-title`}
+      className={`border-t border-line py-16 md:py-24 ${wash ? 'wash' : ''}`}
+    >
       <Container>
         <h2 id={`${id}-title`} data-reveal="title" className="display mask mb-8 text-[clamp(44px,7.2vw,108px)] text-fg md:mb-12">
           <span>{title}</span>

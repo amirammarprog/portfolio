@@ -4,7 +4,7 @@
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
-@theme {
+@theme inline {
   --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
 
@@ -19,6 +19,16 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-on-accent: var(--on-accent);
+  --color-violet: var(--violet);
+  --color-teal: var(--teal);
+  --color-blue: var(--blue);
+  --color-amber: var(--amber);
+  --color-rose: var(--rose);
+  --color-violet-ink: var(--violet-ink);
+  --color-teal-ink: var(--teal-ink);
+  --color-blue-ink: var(--blue-ink);
+  --color-amber-ink: var(--amber-ink);
+  --color-rose-ink: var(--rose-ink);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -37,6 +47,21 @@
   --accent: #b46cff;
   --accent-ink: #c495ff;
   --on-accent: #0d1626;
+  --violet: #b46cff;
+  --violet-ink: #c495ff;
+  --teal: #2dd4bf;
+  --teal-ink: #5eead4;
+  --blue: #60a5fa;
+  --blue-ink: #93c5fd;
+  --amber: #fbbf24;
+  --amber-ink: #fcd34d;
+  --rose: #f472b6;
+  --rose-ink: #f9a8d4;
+  --wash-violet: rgb(180 108 255 / 0.08);
+  --wash-teal: rgb(45 212 191 / 0.07);
+  --wash-blue: rgb(96 165 250 / 0.07);
+  --wash-amber: rgb(251 191 36 / 0.06);
+  --wash-rose: rgb(244 114 182 / 0.07);
   --hero-tint: linear-gradient(to bottom left, rgb(165 61 255 / 0.12), transparent 55%, rgb(45 212 191 / 0.06));
   color-scheme: dark;
 }
@@ -53,12 +78,38 @@
   --accent: #9b30f5;
   --accent-ink: #8424de;
   --on-accent: #ffffff;
+  --violet: #9b30f5;
+  --violet-ink: #8424de;
+  --teal: #0f766e;
+  --teal-ink: #0f766e;
+  --blue: #2563eb;
+  --blue-ink: #1d4ed8;
+  --amber: #d97706;
+  --amber-ink: #b45309;
+  --rose: #db2777;
+  --rose-ink: #be185d;
+  --wash-violet: #f4edfe;
+  --wash-teal: #e9f8f5;
+  --wash-blue: #ecf2fe;
+  --wash-amber: #fdf5e6;
+  --wash-rose: #fdeef5;
   --hero-tint: linear-gradient(to bottom left, #eadff8, #ffffff 55%, #e5f8f7);
   color-scheme: light;
 }
 
 .hero-tint {
   background-image: var(--hero-tint);
+}
+
+/* Each section and project carries its own hue. Components read --accent, so a tone swaps it locally. */
+[data-tone='violet'] { --accent: var(--violet); --accent-ink: var(--violet-ink); --wash: var(--wash-violet); }
+[data-tone='teal'] { --accent: var(--teal); --accent-ink: var(--teal-ink); --wash: var(--wash-teal); }
+[data-tone='blue'] { --accent: var(--blue); --accent-ink: var(--blue-ink); --wash: var(--wash-blue); }
+[data-tone='amber'] { --accent: var(--amber); --accent-ink: var(--amber-ink); --wash: var(--wash-amber); }
+[data-tone='rose'] { --accent: var(--rose); --accent-ink: var(--rose-ink); --wash: var(--wash-rose); }
+
+.wash {
+  background-image: linear-gradient(to bottom, var(--wash), transparent 85%);
 }
 html {
   scroll-behavior: smooth;

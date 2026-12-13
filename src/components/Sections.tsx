@@ -4,6 +4,8 @@ import { useMessages } from '../i18n'
 import { site } from '../site'
 import { btn, Container, ExtLink, GitHubIcon, LinkedInIcon, Section, Stack } from './ui'
 
+const SKILL_INK = ['text-violet-ink', 'text-teal-ink', 'text-blue-ink', 'text-amber-ink', 'text-rose-ink']
+
 export function About() {
   const { m } = useMessages()
   const a = m.about
@@ -13,14 +15,14 @@ export function About() {
     [a.facts.languages, a.facts.languagesValue],
   ]
   return (
-    <Section id="about" title={a.title}>
+    <Section id="about" title={a.title} tone="teal" wash>
       <p className="ink max-w-[42ch] text-[clamp(22px,2.7vw,34px)] leading-[1.24] font-[430] text-fg">{a.statement}</p>
 
       <div className="mt-10 grid gap-10 md:mt-14 lg:grid-cols-12 lg:gap-10">
         <dl className="grid content-start gap-4 lg:col-span-4">
           {facts.map(([k, v]) => (
             <div key={k}>
-              <dt className="font-mono text-[12px] leading-4 text-muted">{k}</dt>
+              <dt className="font-mono text-[12px] leading-4 text-accent-ink">{k}</dt>
               <dd className="mt-1 text-[15px] leading-6 text-fg">{v}</dd>
             </div>
           ))}
@@ -43,7 +45,7 @@ export function About() {
 export function Experience() {
   const { m } = useMessages()
   return (
-    <Section id="experience" title={m.experience.title}>
+    <Section id="experience" title={m.experience.title} tone="blue">
       <div className="grid gap-14">
         {m.experience.jobs.map((job) => (
           <article key={job.company} className="grid gap-8 lg:grid-cols-12 lg:gap-10">
@@ -51,7 +53,7 @@ export function Experience() {
               <div className="lg:sticky lg:top-20">
                 <h3 className="display text-[clamp(36px,4.4vw,56px)] text-fg">{job.company}</h3>
                 <p className="mt-2 text-[16px] leading-6 font-medium text-fg">{job.role}</p>
-                <p className="mt-1 font-mono text-[12px] leading-5 text-muted">
+                <p className="mt-1 font-mono text-[12px] leading-5 text-accent-ink">
                   <span className="tnum">{job.period}</span>
                   <br />
                   {job.place}
@@ -82,11 +84,11 @@ export function Experience() {
 export function Skills() {
   const { m } = useMessages()
   return (
-    <Section id="skills" title={m.skills.title}>
+    <Section id="skills" title={m.skills.title} tone="amber" wash>
       <div className="border-t border-line">
-        {m.skills.groups.map((g) => (
+        {m.skills.groups.map((g, i) => (
           <div key={g.name} className="grid gap-2 border-b border-line py-4 md:grid-cols-12 md:gap-10 md:py-5">
-            <h3 className="text-[16px] leading-7 font-medium text-fg md:col-span-4">{g.name}</h3>
+            <h3 className={`text-[16px] leading-7 font-medium md:col-span-4 ${SKILL_INK[i % SKILL_INK.length]}`}>{g.name}</h3>
             <ul className="columns-2 gap-6 text-[15px] leading-7 text-fg-2 sm:columns-3 md:col-span-8">
               {g.items.map((s) => (
                 <li key={s} className="break-inside-avoid">
@@ -137,7 +139,7 @@ export function Contact() {
     }
   }
   return (
-    <Section id="contact" title={c.title}>
+    <Section id="contact" title={c.title} tone="rose" wash>
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-8">
           <p className="max-w-[48ch] text-[17px] leading-[1.65] text-fg-2">{c.text}</p>
@@ -183,7 +185,7 @@ export function Contact() {
             </li>
           </ul>
           <div>
-            <h3 className="font-mono text-[12px] leading-4 text-muted">{c.cvTitle}</h3>
+            <h3 className="font-mono text-[12px] leading-4 text-accent-ink">{c.cvTitle}</h3>
             <div className="mt-3 grid gap-2">
               <a href={site.cv.en} download lang="en" className={`${btn.base} ${btn.secondary} justify-start`}>
                 <Download size={16} strokeWidth={1.5} aria-hidden="true" />

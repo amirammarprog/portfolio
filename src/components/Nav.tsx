@@ -38,7 +38,7 @@ function useTheme() {
       setTheme(next)
     }
     if (motionOk() && 'startViewTransition' in document) {
-      document.startViewTransition(apply)
+      document.startViewTransition(apply).ready.catch(() => {})
     } else {
       document.body.classList.add('theme-anim')
       apply()
