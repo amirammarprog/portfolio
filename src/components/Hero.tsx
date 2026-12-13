@@ -1,5 +1,5 @@
 import { Download, RotateCcw } from 'lucide-react'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useMessages } from '../i18n'
 import { site } from '../site'
 import { btn, Container, ExtLink, GitHubIcon, LinkedInIcon } from './ui'
@@ -33,13 +33,15 @@ function AgentTrace() {
 
   const tabRefs = useRef<Partial<Record<Agent, HTMLButtonElement | null>>>({})
   const [ind, setInd] = useState({ x: 0, w: 0 })
-  useLayoutEffect(() => {
+  useEffect(() => {
     const measure = () => {
       const el = tabRefs.current[agent]
       if (el) setInd({ x: el.offsetLeft, w: el.offsetWidth })
     }
-    measure()
+    // Measure on the next frame so the first render does not force a synchronous layout
+    const raf = requestAnimationFrame(measure)
     void document.fonts?.ready.then(measure)
+    return () => cancelAnimationFrame(raf)
   }, [agent, m])
 
   const tabs: Agent[] = ['support', 'quote']
