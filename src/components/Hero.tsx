@@ -123,7 +123,7 @@ function AgentTrace() {
 export default function Hero() {
   const { m, lang } = useMessages()
   return (
-    <section id="home" aria-labelledby="home-title" className="pb-16 pt-24 md:pb-20 md:pt-28">
+    <section id="home" aria-labelledby="home-title" className="hero-tint pb-16 pt-24 md:pb-20 md:pt-28">
       <Container>
         <h1 id="home-title">
           <span className="display hero-line mask text-[clamp(52px,10.4vw,152px)] text-fg">

@@ -23,38 +23,43 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Steel graphite at night, machined aluminium by day. The accent is the orange of a cutting spark. */
+/* Navy ink with a violet accent. Light mode is white with a lavender-to-mint wash behind the hero. */
 :root,
 [data-theme='dark'] {
-  --bg: #111211;
-  --surface: #171918;
-  --raised: #202321;
-  --line: rgb(236 237 232 / 0.09);
-  --line-strong: rgb(236 237 232 / 0.18);
-  --fg: #ecede8;
-  --fg-2: #a9aba4;
-  --muted: #8a8c85;
-  --accent: #ff7139;
-  --accent-ink: #ff8a5b;
-  --on-accent: #160a04;
+  --bg: #0d1626;
+  --surface: #132238;
+  --raised: #1c2d47;
+  --line: rgb(240 241 243 / 0.09);
+  --line-strong: rgb(240 241 243 / 0.18);
+  --fg: #f0f1f3;
+  --fg-2: #a5acb5;
+  --muted: #8b93a0;
+  --accent: #b46cff;
+  --accent-ink: #c495ff;
+  --on-accent: #0d1626;
+  --hero-tint: linear-gradient(to bottom left, rgb(165 61 255 / 0.12), transparent 55%, rgb(45 212 191 / 0.06));
   color-scheme: dark;
 }
 
 [data-theme='light'] {
-  --bg: #e7eae8;
-  --surface: #f3f5f4;
-  --raised: #dde1de;
-  --line: rgb(20 23 21 / 0.1);
-  --line-strong: rgb(20 23 21 / 0.22);
-  --fg: #141715;
-  --fg-2: #464b47;
-  --muted: #5c615d;
-  --accent: #c2410c;
-  --accent-ink: #a8370a;
+  --bg: #ffffff;
+  --surface: #f5f6f8;
+  --raised: #eceef1;
+  --line: rgb(19 34 56 / 0.1);
+  --line-strong: rgb(19 34 56 / 0.2);
+  --fg: #132238;
+  --fg-2: #556070;
+  --muted: #576071;
+  --accent: #9b30f5;
+  --accent-ink: #8424de;
   --on-accent: #ffffff;
+  --hero-tint: linear-gradient(to bottom left, #eadff8, #ffffff 55%, #e5f8f7);
   color-scheme: light;
 }
 
+.hero-tint {
+  background-image: var(--hero-tint);
+}
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 64px;
